@@ -148,9 +148,10 @@ export function Marquee({
       }
     }}
   >
-    <div className={styles.toolbar}>
+    {/* Without controls the label only names the region for assistive technology. */}
+    {!showControls ? <span id={titleId} className={styles.hint}>{label}</span> : <div className={styles.toolbar}>
       <span id={titleId} className={styles.label}>{label}</span>
-      {ready && !reducedMotion && showControls && canControl && <button
+      {ready && !reducedMotion && canControl && <button
         className={styles.pause}
         type="button"
         aria-controls={viewportId}
@@ -159,7 +160,7 @@ export function Marquee({
       >{userPaused ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />}
         {userPaused ? resumeLabel : pauseLabel}
       </button>}
-    </div>
+    </div>}
     <span id={hintId} className={styles.hint}>{browseLabel}</span>
     <div className={styles.window}>
       {/* A focusable native scroll region enables arrow-key browsing without controls. */}
