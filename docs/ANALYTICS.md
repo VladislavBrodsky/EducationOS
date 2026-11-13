@@ -29,7 +29,9 @@ Use `trackEvent(name, params)` from `@/lib/analytics` for new events; it is a no
 
 ## GA4 admin settings (applied 2026-11-12)
 
-Data retention 14 months; Google signals off; ads personalization off; enhanced measurement “page changes based on browser history events” off (the site sends page views itself); industry category Jobs & Education. Pending: star `demo_start` as a key event in Admin → Events once GA lists it (it first arrived 2026-11-12).
+Data retention 14 months; Google signals off; ads personalization off; enhanced measurement “page changes based on browser history events” off (the site sends page views itself); industry category Jobs & Education. `demo_start` marked as a key event on 2026-11-13. GA's default key events `purchase`, `qualify_lead` and `close_convert_lead` stay unused.
+
+Google's "Test your website" check in Tag Manager reports the tag as not detected, because the tag loads only after consent. Verify with Tag Assistant or GA Realtime after clicking “Allow analytics”.
 
 ## Testing locally
 
